@@ -1,0 +1,31 @@
+# Builds the image and starts it with the same limits as on the server.
+name: Check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker network create highgroup
+      - run: docker build -t website:test .
+      - name: Start and wait until healthy
+        env:
+          WEBSITE_IMAGE: website:test
+        run: docker compose -f deploy/docker-compose.yml up -d --pull never --wait --wait-timeout 90
+      - name: Fetch pages, files and headers
+        run: |
+          get() { docker run --rm --network highgroup curlimages/curl:latest -sS -o /dev/null -D - "http://website:8080$1" | tr -d '\r'; }
+          for page in / /impressum/ /datenschutz/; do get $page | tee /dev/stderr | grep -q '^HTTP/1.1 200'; done
+          get /img/highground-900.webp | tee /dev/stderr | grep -q 'image/webp'
+          get /font/overpass.woff2 | tee /dev/stderr | grep -q 'font/woff2'
+          get /img/highground-900.webp | grep -q '^Content-Security-Policy'
+          get /missing | tee /dev/stderr | grep -q '^HTTP/1.1 404'
+      - run: sh -n deploy/update.sh
+      - run: docker run --rm -v "$PWD/deploy/website.caddy:/etc/caddy/Caddyfile:ro" caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
