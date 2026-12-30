@@ -1,0 +1,30 @@
+# highgroup.at on the server. Lives in /opt/highgroup-at/website next to update.sh.
+# WEBSITE_TAG pins a version (e.g. for a rollback); default follows the newest release.
+name: website
+
+services:
+  website:
+    image: ${WEBSITE_IMAGE:-ghcr.io/highgroup-at/website:${WEBSITE_TAG:-latest}}
+    container_name: website
+    restart: unless-stopped
+    # no host port: only the reverse proxy in the network "highgroup" reaches website:8080
+    cpus: "0.25"
+    mem_limit: 64m
+    memswap_limit: 64m
+    pids_limit: 50
+    cpu_shares: 512        # under load other containers (default 1024) get priority
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [highgroup]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+networks:
+  highgroup:
+    name: highgroup
+    external: true         # shared with the reverse proxy: docker network create highgroup

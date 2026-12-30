@@ -1,0 +1,124 @@
+/* HighGroup style: Austrian hiking signs. Yellow arrow boards, black lettering, red-white-red trail mark. */
+@font-face {
+  font-family: Overpass;
+  src: url(font/overpass.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #17211d;
+  --soft: #46544d;
+  --snow: #ffffff;
+  --sign: #ffd21f;
+  --sign-edge: #c79a00;
+  --spruce: #1c4a3a;
+  --red: #d8232a;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--spruce);
+  color: var(--ink);
+  font: 17px/1.55 Overpass, "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+h1, h2 { line-height: 1.05; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 10px 16px; background: var(--snow); }
+.skip:focus { top: 16px; }
+.wrap { width: min(1240px, 100% - 2 * max(5vw, 16px)); margin-inline: auto; }
+
+/* arrow board */
+.sign {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 46px 8px 20px;
+  background: linear-gradient(#ffdc4a, var(--sign));
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.sign:hover { background: #ffe477; }
+.sign:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--ink); }
+.mark { flex: none; display: inline-block; width: 30px; height: 21px; margin-right: 14px; background: linear-gradient(var(--red) 33.3%, #fff 0 66.6%, var(--red) 0); }
+
+/* hero */
+.hero { position: relative; height: clamp(440px, 46vw, 640px); overflow: hidden; background: #8fcdf0; }
+.hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; height: 100%; }
+.title { padding-top: clamp(36px, 5vw, 72px); max-width: 560px; }
+.title h1 { font-size: clamp(52px, 8vw, 104px); }
+.title p { margin-top: 10px; font-size: clamp(18px, 2vw, 23px); line-height: 1.4; font-weight: 500; }
+.post { position: absolute; right: 4%; bottom: 0; width: 330px; height: 74%; }
+.post::before {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  background: linear-gradient(90deg, #a87850 45%, #7c5434 0);
+  clip-path: polygon(0 10px, 50% 0, 100% 10px, 100% 100%, 0 100%);
+}
+.post .sign { position: absolute; left: 0; width: 280px; min-height: 64px; font-size: 25px; }
+.post .sign:nth-child(1) { top: 34px; width: 300px; }
+.post .sign:nth-child(2) { top: 112px; }
+
+/* game banners */
+.game { position: relative; background: var(--spruce); }
+.game img { width: 100%; height: clamp(420px, 47vw, 760px); object-fit: cover; object-position: 60% 60%; }
+.game .wrap { position: absolute; inset: 0; display: flex; align-items: flex-end; padding-bottom: clamp(24px, 3.4vw, 52px); }
+.game + .game { border-top: 10px solid var(--spruce); }
+.board { width: min(470px, 100%); padding: 28px 30px 30px; background: var(--snow); }
+.board h2 { font-size: clamp(36px, 4vw, 52px); }
+.board p { margin: 12px 0 0; }
+.board .how { color: var(--soft); font-size: 15px; }
+.board .sign { margin-top: 20px; }
+
+/* two smaller blocks */
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-block: clamp(36px, 5vw, 72px); }
+.more a { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 22px; padding: 22px; background: var(--snow); text-decoration: none; }
+.more a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.more svg { width: 112px; height: 112px; }
+.more h2 { font-size: 26px; }
+.more p { margin-top: 6px; color: var(--soft); font-size: 16px; }
+.more :focus-visible, .foot :focus-visible { outline-color: var(--sign); }
+
+.foot { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; padding-block: 18px 30px; border-top: 1px solid #ffffff40; color: #fff; font-size: 16px; }
+.foot span { margin-right: auto; }
+.foot a { padding: 10px 0; }
+
+/* text pages */
+.text { background: var(--snow); padding-block: 28px clamp(40px, 6vw, 80px); }
+.text .wrap > * { max-width: 68ch; }
+.text h1 { margin-top: 32px; font-size: clamp(34px, 5vw, 48px); overflow-wrap: anywhere; }
+.text h2 { margin-top: 36px; font-size: 24px; }
+.text p, .text ul { margin: 12px 0 0; }
+.text ul { padding-left: 1.2em; }
+
+@media (max-width: 760px) {
+  .hero { height: 600px; }
+  .hero { background: #5bb4ea; }
+  .hero > svg { top: 130px; height: calc(100% - 130px); }
+  .title p { max-width: 17em; }
+  .foot span { width: 100%; }
+  .post { right: auto; left: 0; height: 300px; }
+  .game img { height: 62vw; object-position: 65% 60%; }
+  .game .wrap { position: static; width: 100%; padding: 0; }
+  .board { width: 100%; padding: 24px max(5vw, 16px) 32px; }
+  .more { grid-template-columns: minmax(0, 1fr); }
+  .more a { grid-template-columns: 80px minmax(0, 1fr); gap: 18px; padding: 18px; }
+  .more svg { width: 80px; height: 80px; }
+  .more h2 { font-size: 23px; }
+}

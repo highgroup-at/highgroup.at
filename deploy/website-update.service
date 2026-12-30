@@ -1,0 +1,12 @@
+[Unit]
+Description=Update the highgroup.at container to the newest release
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+User=website
+WorkingDirectory=/opt/highgroup-at/website
+StateDirectory=website-update
+StateDirectoryMode=0750
+ExecStart=/opt/highgroup-at/website/update.sh

@@ -1,0 +1,4 @@
+highgroup.at {
+	encode gzip
+	reverse_proxy website:8080
+}
